@@ -49,6 +49,9 @@ Until the audience tag and the email are both set, `/api/pens` answers 503.
 
 ## Connect an app
 
+This Worker must be deployed before an app with a binding to it can be. moire's code is connected. Each app's host also
+needs its `api/pens` paths in an Access application, with that application's tag in `ACCESS_AUDS`.
+
 In the app's wrangler config:
 
 ```toml

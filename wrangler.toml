@@ -1,0 +1,24 @@
+name = "pen-store"
+main = "worker/index.ts"
+compatibility_date = "2025-01-01"
+routes = [{ pattern = "pens.bobsabayesian.io", custom_domain = true }]
+workers_dev = false
+preview_urls = false
+
+# the library viewer and calibration page, built from web/. /api and /schema stay with the Worker.
+[assets]
+directory = "./dist"
+run_worker_first = ["/api/*", "/schema/*"]
+
+# the pens have a bucket of their own: no other project should bind it
+[[r2_buckets]]
+binding = "PENS"
+bucket_name = "pen-library"
+
+[vars]
+ACCESS_TEAM_DOMAIN = "little-firefly-6873.cloudflareaccess.com"
+# the Access application's Audience tag (comma-separated if there are several). While empty, /api/pens answers 503.
+ACCESS_AUDS = "a34e9c9aad295fa5ba0229356ce1c37dba268542f16c738429a5dbf135e63235"
+# the app origins that may write, comma-separated
+ALLOWED_ORIGINS = "https://pens.bobsabayesian.io,https://moire.bobsabayesian.io,https://hike.bobsabayesian.io,https://handwriter.bobsabayesian.io"
+# OWNER_EMAILS is a secret, so it stays out of the repo: npx wrangler secret put OWNER_EMAILS

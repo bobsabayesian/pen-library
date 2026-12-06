@@ -5,6 +5,12 @@ A private library of plotter pens and calibrations, shared by several apps. The 
 - [docs/spec.md](docs/spec.md): format rules, API, access, storage, how each app maps the fields
 - [schema/pen-v1.schema.json](schema/pen-v1.schema.json): served at `/schema/pen-v1.json`; the Worker validates with this same file
 
+## The page
+
+`https://pens.bobsabayesian.io/` lists the pens and their calibrations, adds and deletes pens, imports and exports library
+files, and makes a calibration sheet (up to 5 pens on A4) whose readings it saves back. The last sheet is remembered in
+the browser that downloaded it, so enter the readings there. Source is in `web/`; `npm run build` writes `dist/`.
+
 ## Develop
 
 ```bash

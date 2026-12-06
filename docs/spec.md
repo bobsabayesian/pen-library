@@ -1,6 +1,6 @@
 # Shared pen store, version 1
 
-Status, 2026-12-06: the pen Worker (build step 1) is written, tested and deployed. No app uses it yet. The library page (`web/`) is deployed.
+Status, 2026-12-06: the pen Worker (build step 1) is written, tested and deployed. The library page (`web/`) is deployed. moire's side (step 2) is written and tested, not deployed.
 
 One private library of pens and calibrations, used by several plotter apps. The format is public; the pens are not.
 
@@ -38,7 +38,7 @@ Reading a pen for a chosen paper (`cal` is that paper's calibration, possibly ab
 | hike-plot | `tipMm = tipMm`; `gainMm = (cal.lineMm - tipMm) / 2`, not below 0, so its drawn width equals the measured line; without `lineMm`, `cal.gainMm ?? kind default`; `transparency` as above |
 | Handwriter | `type`, `tip_mm`, `color` only. It has no per-pen calibration fields, so it ignores calibrations |
 
-Writing back: moire stores its measured `widthMm` as `lineMm`. It must keep the nominal tip separately, which it does not do today.
+Writing back: moire stores its measured `widthMm` as `lineMm`, and keeps the nominal tip separately as the pen's `tipMm`.
 
 ## 3. API
 
@@ -94,6 +94,8 @@ Errors are `{ "error": "<message>" }`:
 ## 6. Client behaviour
 
 - Signed out: *My pens* works as today, in this browser, with a **Sign in for my pens** button.
+- Sign-in opens in a new tab, so unsaved work stays, and the app looks again when its tab regains focus.
+- Keeping a pen over a record whose tip or kind differs drops that record's calibrations: they were measured on another pen.
 - Detect signed out by a 401, or by a redirect (`fetch` with `redirect: "manual"`).
 - Signed in: show the store's pens and cache them. If the store is unreachable, the cache is read-only.
 - The app remembers the chosen paper. With no match it uses `tipMm` and kind defaults, and says the pen is not calibrated for that paper.

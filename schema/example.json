@@ -1,0 +1,17 @@
+{
+  "format": "pen-library",
+  "version": 1,
+  "pens": [
+    {
+      "id": "p_example001",
+      "name": "Example fineliner, black",
+      "kind": "fineliner",
+      "tipMm": 0.4,
+      "color": "#111111",
+      "calibrations": [
+        { "paper": "Bristol", "date": "2026-01-15", "lineMm": 0.46, "gainMm": 0.04, "transparency": 0.1 }
+      ],
+      "apps": { "moire": { "fillFactor": 1.15 } }
+    }
+  ]
+}

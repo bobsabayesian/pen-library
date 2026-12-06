@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pens.bobsabayesian.io/schema/pen-v1.json",
+  "title": "Pen library, version 1",
+  "description": "A set of plotter pens and how each behaves on paper. Lengths are in millimetres.",
+  "type": "object",
+  "required": ["format", "version", "pens"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "pen-library" },
+    "version": { "const": 1 },
+    "pens": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/pen" } }
+  },
+  "$defs": {
+    "pen": {
+      "type": "object",
+      "required": ["id", "name", "kind", "tipMm", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^p_[a-z0-9]{10}$", "description": "Stable identifier; survives renaming." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+        "kind": { "enum": ["technical", "fineliner", "gel", "marker", "custom"] },
+        "tipMm": { "type": "number", "minimum": 0.05, "maximum": 20, "description": "Nominal tip width as sold. Calibration never changes it." },
+        "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Ink colour, lower-case hex." },
+        "calibrations": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/calibration" }, "description": "At most one per paper, ignoring case." },
+        "apps": { "type": "object", "propertyNames": { "pattern": "^[a-z][a-z0-9-]{0,39}$" }, "additionalProperties": { "type": "object" }, "description": "Settings only one app understands, keyed by app id." },
+        "rev": { "type": "integer", "minimum": 1, "description": "Set by the store; goes up on every change. Absent in hand-written files." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set by the store." }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": ["paper", "date"],
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["lineMm"] }, { "required": ["gainMm"] }, { "required": ["transparency"] }],
+      "properties": {
+        "paper": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "date": { "type": "string", "format": "date" },
+        "speed": { "type": "string", "maxLength": 40, "description": "Plotter speed, as free text." },
+        "lineMm": { "type": "number", "minimum": 0.05, "maximum": 20, "description": "Measured width of one drawn line, ink spread included." },
+        "gainMm": { "type": "number", "minimum": 0, "maximum": 5, "description": "Measured ink spread on EACH side, from the dot test." },
+        "transparency": { "type": "number", "minimum": 0, "maximum": 1, "description": "0 = opaque, 1 = fully translucent." }
+      }
+    }
+  }
+}

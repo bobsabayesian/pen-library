@@ -1,0 +1,23 @@
+{
+  "name": "pen-store",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && wrangler dev",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run typecheck && npm test && npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
+  }
+}

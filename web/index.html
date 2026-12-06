@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pen library</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <h1>Pen library</h1>
+  <p id="status" role="status" aria-live="polite">Loading…</p>
+  <p id="signin" hidden><a href="/api/pens/login?return=/">Sign in for my pens</a></p>
+  <div id="app" hidden>
+    <section aria-labelledby="pens-title">
+      <h2 id="pens-title">Pens</h2>
+      <ul id="pens"></ul>
+      <div class="row">
+        <button type="button" id="export">Export</button>
+        <label>Import a library file <input type="file" id="import" accept=".json,application/json"></label>
+      </div>
+      <details id="add-box">
+        <summary>Add a pen</summary>
+        <form id="add" class="row">
+          <label>Name <input name="name" required maxlength="60" pattern=".*\S.*"></label>
+          <label>Kind <select name="kind"><option>technical</option><option selected>fineliner</option><option>gel</option><option>marker</option><option>custom</option></select></label>
+          <label>Tip, mm <input name="tipMm" type="number" required min="0.05" max="20" step="any"></label>
+          <label>Ink <input name="color" type="color" value="#111111"></label>
+          <button>Add</button>
+        </form>
+      </details>
+    </section>
+
+    <section aria-labelledby="sheet-title">
+      <h2 id="sheet-title">1. Make a calibration sheet</h2>
+      <form id="make">
+        <fieldset><legend>Pens (up to 5)</legend><div id="choose" class="row"></div></fieldset>
+        <div class="row">
+          <label>Paper <input name="paper" required maxlength="60" pattern=".*\S.*" list="papers"></label>
+          <label>Plotter speed <input name="speed" maxlength="40"></label>
+          <button>Download sheet (SVG)</button>
+        </div>
+        <datalist id="papers"></datalist>
+      </form>
+    </section>
+
+    <section aria-labelledby="read-title" id="read" hidden>
+      <h2 id="read-title">2. Enter what you read</h2>
+      <p id="sheet-about"></p>
+      <ul class="help">
+        <li><b>Width:</b> in the row of line patches, the first from the left with no paper showing between its lines.</li>
+        <li><b>Dots:</b> the first pair whose two dots touch.</li>
+        <li><b>Over black:</b> does the ink on the black bar look the same as on paper, a little darker, or vanish?</li>
+      </ul>
+      <form id="readings">
+        <div id="rows"></div>
+        <button>Save calibrations</button>
+      </form>
+    </section>
+  </div>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

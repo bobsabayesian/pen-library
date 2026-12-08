@@ -93,7 +93,7 @@ Errors are `{ "error": "<message>" }`:
 
 ## 6. Client behaviour
 
-- Signed out: *My pens* works as today, in this browser, with a **Sign in for my pens** button.
+- Signed out: moire offers only its built-in pens and a **Sign in for my pens** button. Pens an earlier version saved in the browser are offered for import after sign-in.
 - Sign-in opens in a new tab, so unsaved work stays, and the app looks again when its tab regains focus.
 - Keeping a pen over a record whose tip or kind differs drops that record's calibrations: they were measured on another pen.
 - Detect signed out by a 401, or by a redirect (`fetch` with `redirect: "manual"`).
